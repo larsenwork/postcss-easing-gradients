@@ -96,3 +96,12 @@ it('ignore gradients with incorrect transition function syntax set', () => {
     {}
   )
 })
+
+it('preserves commas in a plain gradient before an easing gradient', () => {
+  const plain = 'linear-gradient(to right, #181818, #181818)'
+  return run(
+    `a{background-image: ${plain}, linear-gradient(black, ease, white)}`,
+    `a{background-image: ${plain}, linear-gradient(hsl(0, 0%, 0%), hsl(0, 0%, 100%))}`,
+    { stops: 2 }
+  )
+})
